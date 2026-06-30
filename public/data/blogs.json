@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "slug": "understanding-ivf-what-to-expect",
+    "title": "Understanding IVF: What to Expect",
+    "shortDescription": "A compassionate guide that explains the IVF journey, the timeline, and how patients can prepare with confidence.",
+    "content": "IVF is a deeply personal journey. At Drashti Care & Cure Hospital, we guide each patient through the process with clarity, support, and evidence-based treatment planning.",
+    "image": "/images/hospital-building.jpg",
+    "category": "IVF",
+    "author": "Dr. Chintan Thakkar",
+    "publishDate": "2026-06-29",
+    "tags": ["IVF", "Fertility", "Care"]
+  },
+  {
+    "id": 2,
+    "slug": "dental-implant-care-essentials",
+    "title": "Dental Implant Care Essentials",
+    "shortDescription": "Helpful advice for patients who want to protect their implants and enjoy lasting oral health.",
+    "content": "Dental implants can provide exceptional long-term comfort and confidence when cared for carefully. Consistent hygiene and regular follow-up appointments make a meaningful difference.",
+    "image": "/images/drashti.jpg",
+    "category": "Dental",
+    "author": "Dr. Drashti Thakkar",
+    "publishDate": "2026-06-29",
+    "tags": ["Dental", "Implants", "Smile"]
+  }
+]
