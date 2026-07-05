@@ -18,6 +18,15 @@ const Contact = lazy(() => import('./pages/Contact'))
 const AdminPanel = lazy(() => import('./pages/AdminPanel'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
+// New pages
+const DrChintan = lazy(() => import('./pages/DrChintan'))
+const DrDrashti = lazy(() => import('./pages/DrDrashti'))
+const Infrastructure = lazy(() => import('./pages/Infrastructure'))
+const IVFCost = lazy(() => import('./pages/IVFCost'))
+const Maternity = lazy(() => import('./pages/Maternity'))
+const Laparoscopy = lazy(() => import('./pages/Laparoscopy'))
+const SuccessStory = lazy(() => import('./pages/SuccessStory'))
+
 function App() {
   return (
     <Router>
@@ -29,13 +38,20 @@ function App() {
           <Route path="/ivf-centre" element={<IVFCentre />} />
           <Route path="/dental-care" element={<DentalCare />} />
           <Route path="/doctors" element={<Doctors />} />
+          <Route path="/doctors/chintan" element={<DrChintan />} />
+          <Route path="/doctors/drashti" element={<DrDrashti />} />
           <Route path="/facilities" element={<Facilities />} />
+          <Route path="/infrastructure" element={<Infrastructure />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/testimonials" element={<Testimonials />} />
+          <Route path="/success-story" element={<SuccessStory />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<SingleBlog />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/ivf-cost" element={<IVFCost />} />
+          <Route path="/maternity" element={<Maternity />} />
+          <Route path="/laparoscopy" element={<Laparoscopy />} />
           <Route path="/admin-panel-4f8c7d9e" element={<AdminPanel />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
