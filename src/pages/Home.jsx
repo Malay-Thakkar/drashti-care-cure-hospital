@@ -226,7 +226,7 @@ function Home() {
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.15 }} className="relative">
             <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur-xl">
-              <img src="/images/hospital-main.webp" alt="Drashti IVF Centre" className="w-full rounded-2xl object-cover" style={{ aspectRatio: '4/5' }} />
+              <img src="/images/hospital-building.jpg" alt="Drashti IVF Centre" className="w-full rounded-2xl object-cover" style={{ aspectRatio: '4/5' }} />
             </div>
             <div className="absolute -bottom-5 left-4 rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-xl">
               <div className="flex items-center gap-3">

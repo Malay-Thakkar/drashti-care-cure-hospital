@@ -31,7 +31,7 @@ function About() {
       <section className="section-padding bg-white">
         <div className="section-container grid gap-14 lg:grid-cols-2 lg:items-center">
           <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <img src="/images/hospital-main.webp" alt="Drashti IVF Centre" className="w-full rounded-3xl shadow-xl object-cover" />
+            <img src="/images/hospital-building.jpg" alt="Drashti IVF Centre" className="w-full rounded-3xl shadow-xl object-cover" />
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <span className="text-xs font-bold uppercase tracking-widest text-orange-500">🏥 Our Hospital</span>
