@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import MainLayout from '../layouts/MainLayout'
-import { FiTrash2, FiPlus, FiSave, FiLogOut } from 'react-icons/fi'
+import { FiTrash2, FiPlus, FiSave, FiLogOut, FiEdit2, FiX, FiEye, FiEyeOff } from 'react-icons/fi'
 
 // ── Testimonials Tab ──────────────────────────────────────────────────────────
 function TestimonialsTab() {
@@ -149,75 +149,201 @@ function SuccessStoriesTab() {
 }
 
 // ── Blog Tab ──────────────────────────────────────────────────────────────────
+const EMPTY_BLOG = { title: '', slug: '', excerpt: '', content: '', author: 'Dr. Chintan Thakkar', category: 'Health', cover_image: '', is_published: false }
+const BLOG_CATS = ['Health','IVF','Fertility','Maternity','Laparoscopy','General']
+
 function BlogTab() {
-  const [items, setItems] = useState([])
-  const [form, setForm] = useState({ title: '', slug: '', excerpt: '', content: '', author: 'Dr. Chintan Thakkar', category: 'Health', is_published: false })
+  const [items, setItems]   = useState([])
+  const [form, setForm]     = useState(EMPTY_BLOG)
+  const [editId, setEditId] = useState(null)   // null = create mode, number = edit mode
   const [saving, setSaving] = useState(false)
-  const [msg, setMsg] = useState('')
+  const [msg, setMsg]       = useState('')
+  const [expanded, setExpanded] = useState(null) // id of expanded preview card
 
   const load = async () => {
-    const { data } = await supabase.from('blogs').select('id,title,slug,excerpt,author,is_published,created_at').order('created_at', { ascending: false })
+    const { data } = await supabase
+      .from('blogs')
+      .select('id,title,slug,excerpt,author,category,cover_image,is_published,created_at')
+      .order('created_at', { ascending: false })
     if (data) setItems(data)
   }
   useEffect(() => { load() }, [])
 
-  const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+  const slugify = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+
+  const startEdit = (item) => {
+    setEditId(item.id)
+    setForm({
+      title:        item.title        || '',
+      slug:         item.slug         || '',
+      excerpt:      item.excerpt      || '',
+      content:      item.content      || '',
+      author:       item.author       || 'Dr. Chintan Thakkar',
+      category:     item.category     || 'Health',
+      cover_image:  item.cover_image  || '',
+      is_published: item.is_published || false,
+    })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const cancelEdit = () => { setEditId(null); setForm(EMPTY_BLOG); setMsg('') }
 
   const save = async (e) => {
     e.preventDefault(); setSaving(true)
     const payload = { ...form, slug: form.slug || slugify(form.title) }
-    const { error } = await supabase.from('blogs').insert([payload])
+    let error
+    if (editId) {
+      ;({ error } = await supabase.from('blogs').update(payload).eq('id', editId))
+    } else {
+      ;({ error } = await supabase.from('blogs').insert([payload]))
+    }
     setSaving(false)
     if (error) { setMsg('Error: ' + error.message) }
-    else { setMsg('Saved!'); setForm({ title: '', slug: '', excerpt: '', content: '', author: 'Dr. Chintan Thakkar', category: 'Health', is_published: false }); load() }
+    else { setMsg(editId ? 'Updated!' : 'Published!'); cancelEdit(); load() }
     setTimeout(() => setMsg(''), 3000)
   }
 
-  const del = async (id) => { await supabase.from('blogs').delete().eq('id', id); load() }
-  const toggle = async (id, val) => { await supabase.from('blogs').update({ is_published: !val }).eq('id', id); load() }
+  const del = async (id) => {
+    if (!confirm('Delete this post?')) return
+    await supabase.from('blogs').delete().eq('id', id)
+    load()
+  }
+
+  const toggle = async (id, val) => {
+    await supabase.from('blogs').update({ is_published: !val }).eq('id', id)
+    load()
+  }
 
   return (
     <div className="space-y-6">
-      <form onSubmit={save} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
-        <h3 className="font-bold text-slate-800">Add New Blog Post</h3>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <input required className="input-field" placeholder="Blog Title" value={form.title} onChange={e => setForm({...form, title: e.target.value, slug: slugify(e.target.value)})} />
-          <input className="input-field" placeholder="Slug (auto-generated)" value={form.slug} onChange={e => setForm({...form, slug: e.target.value})} />
+      {/* ── Form (Create / Edit) ── */}
+      <form onSubmit={save} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+        <div className="flex items-center justify-between">
+          <h3 className="font-bold text-slate-800">
+            {editId ? '✏️ Edit Blog Post' : '➕ Add New Blog Post'}
+          </h3>
+          {editId && (
+            <button type="button" onClick={cancelEdit}
+              className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100">
+              <FiX className="h-3.5 w-3.5" /> Cancel
+            </button>
+          )}
         </div>
+
+        {/* Title + Slug */}
         <div className="grid gap-3 sm:grid-cols-2">
-          <input className="input-field" placeholder="Author" value={form.author} onChange={e => setForm({...form, author: e.target.value})} />
-          <select className="input-field" value={form.category} onChange={e => setForm({...form, category: e.target.value})}>
-            {['Health','IVF','Fertility','Maternity','Laparoscopy','General'].map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-600">Title *</label>
+            <input required className="input-field w-full" placeholder="Blog Title"
+              value={form.title}
+              onChange={e => setForm({...form, title: e.target.value, slug: editId ? form.slug : slugify(e.target.value)})} />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-600">Slug (URL)</label>
+            <input className="input-field w-full" placeholder="auto-generated-slug"
+              value={form.slug} onChange={e => setForm({...form, slug: e.target.value})} />
+          </div>
         </div>
-        <textarea rows={2} className="input-field w-full" placeholder="Short excerpt/description" value={form.excerpt} onChange={e => setForm({...form, excerpt: e.target.value})} />
-        <textarea required rows={6} className="input-field w-full font-mono text-xs" placeholder="Full blog content (HTML or markdown)" value={form.content} onChange={e => setForm({...form, content: e.target.value})} />
-        <div className="flex items-center gap-4">
-          <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
-            <input type="checkbox" checked={form.is_published} onChange={e => setForm({...form, is_published: e.target.checked})} /> Publish immediately
+
+        {/* Author + Category */}
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-600">Author</label>
+            <input className="input-field w-full" placeholder="Author name"
+              value={form.author} onChange={e => setForm({...form, author: e.target.value})} />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-600">Category</label>
+            <select className="input-field w-full" value={form.category}
+              onChange={e => setForm({...form, category: e.target.value})}>
+              {BLOG_CATS.map(c => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </div>
+        </div>
+
+        {/* Cover image */}
+        <div>
+          <label className="mb-1 block text-xs font-semibold text-slate-600">Cover Image URL (optional)</label>
+          <input className="input-field w-full" placeholder="https://example.com/image.jpg"
+            value={form.cover_image} onChange={e => setForm({...form, cover_image: e.target.value})} />
+        </div>
+
+        {/* Excerpt */}
+        <div>
+          <label className="mb-1 block text-xs font-semibold text-slate-600">Excerpt / Short Description</label>
+          <textarea rows={2} className="input-field w-full" placeholder="A short summary shown on the blog listing..."
+            value={form.excerpt} onChange={e => setForm({...form, excerpt: e.target.value})} />
+        </div>
+
+        {/* Content */}
+        <div>
+          <label className="mb-1 block text-xs font-semibold text-slate-600">Full Content (HTML supported)</label>
+          <textarea required rows={10} className="input-field w-full font-mono text-xs"
+            placeholder="&lt;p&gt;Write your full article here...&lt;/p&gt;"
+            value={form.content} onChange={e => setForm({...form, content: e.target.value})} />
+          <p className="mt-1 text-xs text-slate-400">You can use HTML tags: &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;, &lt;strong&gt;, &lt;a&gt;, etc.</p>
+        </div>
+
+        <div className="flex items-center gap-4 border-t border-slate-100 pt-3">
+          <label className="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+            <input type="checkbox" checked={form.is_published}
+              onChange={e => setForm({...form, is_published: e.target.checked})} />
+            Publish immediately
           </label>
-          <button type="submit" disabled={saving} className="ml-auto flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-600 disabled:opacity-60">
-            <FiSave /> {saving ? 'Saving…' : 'Publish'}
+          <button type="submit" disabled={saving}
+            className="ml-auto flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white disabled:opacity-60"
+            style={{ background: '#e61b72' }}>
+            <FiSave /> {saving ? 'Saving…' : editId ? 'Update Post' : 'Publish Post'}
           </button>
         </div>
-        {msg && <p className="text-sm font-medium text-green-600">{msg}</p>}
+        {msg && <p className={`text-sm font-medium ${msg.startsWith('Error') ? 'text-red-600' : 'text-green-600'}`}>{msg}</p>}
       </form>
 
+      {/* ── Post List ── */}
       <div className="space-y-3">
+        {items.length === 0 && <p className="text-center text-sm text-slate-400 py-8">No blog posts yet. Add one above.</p>}
         {items.map(item => (
-          <div key={item.id} className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
-            <div className="flex-1">
-              <p className="font-semibold text-slate-900">{item.title}</p>
-              <p className="mt-0.5 text-xs text-slate-500">{item.author} · /{item.slug}</p>
-              {item.excerpt && <p className="mt-1 text-xs text-slate-400 line-clamp-1">{item.excerpt}</p>}
+          <div key={item.id} className="rounded-2xl border border-slate-100 bg-white shadow-sm overflow-hidden">
+            {/* Header row */}
+            <div className="flex items-start gap-3 p-4">
+              {item.cover_image && (
+                <img src={item.cover_image} alt={item.title}
+                  className="h-16 w-20 flex-shrink-0 rounded-xl object-cover" />
+              )}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <p className="font-semibold text-slate-900 text-sm truncate">{item.title}</p>
+                  {item.category && (
+                    <span className="rounded-full px-2 py-0.5 text-xs font-semibold"
+                      style={{ background: '#fdf0f6', color: '#e61b72' }}>{item.category}</span>
+                  )}
+                </div>
+                <p className="mt-0.5 text-xs text-slate-500">{item.author} · /blog/{item.slug}</p>
+                {item.excerpt && <p className="mt-1 text-xs text-slate-400 line-clamp-1">{item.excerpt}</p>}
+              </div>
+
+              <div className="flex items-center gap-2 flex-shrink-0">
+                {/* Publish toggle */}
+                <button onClick={() => toggle(item.id, item.is_published)}
+                  className={`flex items-center gap-1 rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
+                    item.is_published ? 'bg-green-100 text-green-700 hover:bg-green-200' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                  }`}>
+                  {item.is_published ? <><FiEye className="h-3 w-3" /> Live</> : <><FiEyeOff className="h-3 w-3" /> Draft</>}
+                </button>
+                {/* Edit */}
+                <button onClick={() => startEdit(item)}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100">
+                  <FiEdit2 className="h-4 w-4" />
+                </button>
+                {/* Delete */}
+                <button onClick={() => del(item.id)}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-500 hover:bg-red-100">
+                  <FiTrash2 className="h-4 w-4" />
+                </button>
+              </div>
             </div>
-            <button onClick={() => toggle(item.id, item.is_published)} className={`rounded-lg px-3 py-1 text-xs font-semibold ${item.is_published ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500'}`}>
-              {item.is_published ? 'Live' : 'Draft'}
-            </button>
-            <button onClick={() => del(item.id)} className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-500 hover:bg-red-100"><FiTrash2 className="h-4 w-4" /></button>
           </div>
         ))}
-        {items.length === 0 && <p className="text-center text-sm text-slate-400 py-8">No blog posts yet.</p>}
       </div>
     </div>
   )
