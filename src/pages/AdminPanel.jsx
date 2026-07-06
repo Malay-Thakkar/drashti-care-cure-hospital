@@ -49,7 +49,7 @@ function TestimonialsTab() {
           <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
             <input type="checkbox" checked={form.is_published} onChange={e => setForm({...form, is_published: e.target.checked})} /> Published
           </label>
-          <button type="submit" disabled={saving} className="ml-auto flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-600 disabled:opacity-60">
+          <button type="submit" disabled={saving} className="ml-auto flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white disabled:opacity-60" style={{background:'#e61b72'}}>
             <FiSave /> {saving ? 'Saving…' : 'Save'}
           </button>
         </div>
@@ -60,7 +60,7 @@ function TestimonialsTab() {
         {items.map(item => (
           <div key={item.id} className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
             <div className="flex-1">
-              <p className="font-semibold text-slate-900">{item.name} <span className="ml-2 text-xs text-orange-500">{item.label}</span></p>
+              <p className="font-semibold text-slate-900">{item.name} <span className="ml-2 text-xs" style={{color:'#e61b72'}}>{item.label}</span></p>
               <p className="mt-1 text-sm text-slate-500 line-clamp-2">"{item.quote}"</p>
             </div>
             <button onClick={() => toggle(item.id, item.is_published)} className={`rounded-lg px-3 py-1 text-xs font-semibold ${item.is_published ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500'}`}>
@@ -151,7 +151,7 @@ function SuccessStoriesTab() {
 // ── Blog Tab ──────────────────────────────────────────────────────────────────
 function BlogTab() {
   const [items, setItems] = useState([])
-  const [form, setForm] = useState({ title: '', slug: '', excerpt: '', content: '', author: 'Dr. Chintan Thakkar', is_published: false })
+  const [form, setForm] = useState({ title: '', slug: '', excerpt: '', content: '', author: 'Dr. Chintan Thakkar', category: 'Health', is_published: false })
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState('')
 
@@ -169,7 +169,7 @@ function BlogTab() {
     const { error } = await supabase.from('blogs').insert([payload])
     setSaving(false)
     if (error) { setMsg('Error: ' + error.message) }
-    else { setMsg('Saved!'); setForm({ title: '', slug: '', excerpt: '', content: '', author: 'Dr. Chintan Thakkar', is_published: false }); load() }
+    else { setMsg('Saved!'); setForm({ title: '', slug: '', excerpt: '', content: '', author: 'Dr. Chintan Thakkar', category: 'Health', is_published: false }); load() }
     setTimeout(() => setMsg(''), 3000)
   }
 
@@ -184,7 +184,12 @@ function BlogTab() {
           <input required className="input-field" placeholder="Blog Title" value={form.title} onChange={e => setForm({...form, title: e.target.value, slug: slugify(e.target.value)})} />
           <input className="input-field" placeholder="Slug (auto-generated)" value={form.slug} onChange={e => setForm({...form, slug: e.target.value})} />
         </div>
-        <input className="input-field w-full" placeholder="Author" value={form.author} onChange={e => setForm({...form, author: e.target.value})} />
+        <div className="grid gap-3 sm:grid-cols-2">
+          <input className="input-field" placeholder="Author" value={form.author} onChange={e => setForm({...form, author: e.target.value})} />
+          <select className="input-field" value={form.category} onChange={e => setForm({...form, category: e.target.value})}>
+            {['Health','IVF','Fertility','Maternity','Laparoscopy','General'].map(c => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </div>
         <textarea rows={2} className="input-field w-full" placeholder="Short excerpt/description" value={form.excerpt} onChange={e => setForm({...form, excerpt: e.target.value})} />
         <textarea required rows={6} className="input-field w-full font-mono text-xs" placeholder="Full blog content (HTML or markdown)" value={form.content} onChange={e => setForm({...form, content: e.target.value})} />
         <div className="flex items-center gap-4">
@@ -246,7 +251,7 @@ function AdminPanel() {
           {!isLoggedIn ? (
             <div className="mx-auto max-w-sm rounded-3xl border border-slate-200 bg-white p-8 shadow-lg">
               <div className="mb-6 text-center">
-                <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50">
+                <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl" style={{background:'#fdf0f6'}}>
                   <span className="text-2xl">🔐</span>
                 </div>
                 <h1 className="font-heading text-2xl font-bold text-slate-900">Admin Panel</h1>
@@ -262,7 +267,7 @@ function AdminPanel() {
                   <input type="password" className="input-field w-full" value={password} onChange={e => setPassword(e.target.value)} />
                 </div>
                 {message && <p className="text-sm text-red-600">{message}</p>}
-                <button type="submit" className="w-full rounded-xl bg-orange-500 py-3 text-sm font-bold text-white hover:bg-orange-600 transition-colors">Login</button>
+                <button type="submit" className="w-full rounded-xl py-3 text-sm font-bold text-white transition-colors" style={{background:'#e61b72'}}>Login</button>
               </form>
             </div>
           ) : (
@@ -281,7 +286,8 @@ function AdminPanel() {
               <div className="mb-6 flex gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
                 {TABS.map(tab => (
                   <button key={tab} onClick={() => setActiveTab(tab)}
-                    className={`flex-1 rounded-xl py-2.5 text-sm font-semibold transition-all ${activeTab === tab ? 'bg-orange-500 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'}`}>
+                    className={`flex-1 rounded-xl py-2.5 text-sm font-semibold transition-all ${activeTab === tab ? 'text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'}`}
+                  style={activeTab === tab ? {background:'#e61b72'} : {}}>
                     {tab}
                   </button>
                 ))}
@@ -307,8 +313,8 @@ function AdminPanel() {
           transition: border-color 0.15s, box-shadow 0.15s;
         }
         .input-field:focus {
-          border-color: #f97316;
-          box-shadow: 0 0 0 3px rgba(249,115,22,0.15);
+          border-color: #e61b72;
+          box-shadow: 0 0 0 3px rgba(230,27,114,0.15);
         }
       `}</style>
     </MainLayout>

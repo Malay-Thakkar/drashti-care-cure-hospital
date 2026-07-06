@@ -41,20 +41,26 @@ function StatCard({ value, label, description, icon: Icon }) {
   return (
     <div
       ref={ref}
-      className="group relative flex flex-col items-center justify-center rounded-3xl border-2 border-transparent bg-white px-6 py-8 text-center shadow-lg transition-all duration-300 hover:border-orange-400 hover:shadow-orange-100 hover:shadow-xl hover:-translate-y-2 cursor-default"
+      className="group relative flex flex-col items-center justify-center rounded-3xl border-2 border-transparent bg-white px-6 py-8 text-center shadow-lg transition-all duration-300 hover:-translate-y-2 cursor-default"
       style={{ boxShadow: '0 4px 24px 0 rgba(0,0,0,0.07)' }}
+      onMouseEnter={e => e.currentTarget.style.borderColor = '#e61b72'}
+      onMouseLeave={e => e.currentTarget.style.borderColor = 'transparent'}
     >
       {Icon && (
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500 transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white">
+        <div
+          className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-300"
+          style={{ background: '#fdf0f6', color: '#e61b72' }}
+          onMouseEnter={e => { e.currentTarget.style.background = '#e61b72'; e.currentTarget.style.color = '#fff' }}
+          onMouseLeave={e => { e.currentTarget.style.background = '#fdf0f6'; e.currentTarget.style.color = '#e61b72' }}
+        >
           <Icon className="h-6 w-6" />
         </div>
       )}
-      <p className="font-heading text-4xl font-bold text-orange-500 transition-all duration-300 group-hover:text-orange-600">
+      <p className="font-heading text-4xl font-bold transition-all duration-300" style={{ color: '#1e3a6e' }}>
         {inView ? `${animated}${suffix}` : `0${suffix}`}
       </p>
       <p className="mt-2 text-sm font-semibold text-slate-700">{label}</p>
       {description && <p className="mt-1 text-xs text-slate-500">{description}</p>}
-      <div className="absolute inset-0 rounded-3xl border-2 border-orange-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100 pointer-events-none" />
     </div>
   )
 }

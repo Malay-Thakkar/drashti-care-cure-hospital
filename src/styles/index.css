@@ -6,21 +6,33 @@
    Tailwind v4 CSS-first theme configuration
    ──────────────────────────────────────────────── */
 @theme {
-  /* Colors */
-  --color-primary-50:  #f0fdf9;
-  --color-primary-100: #ccfbf1;
-  --color-primary-200: #99f6e4;
-  --color-primary-300: #5eead4;
-  --color-primary-400: #2dd4bf;
-  --color-primary-500: #14b8a6;
-  --color-primary-600: #0d9488;
-  --color-primary-700: #0f766e;
-  --color-primary-800: #115e59;
-  --color-primary-900: #134e4a;
-  --color-primary-950: #042f2e;
+  /* Colors – Pink & Navy matching Drashti logo */
+  --color-primary-50:  #fdf0f6;
+  --color-primary-100: #fbd5e8;
+  --color-primary-200: #f7aad1;
+  --color-primary-300: #f27db8;
+  --color-primary-400: #ec4f9e;
+  --color-primary-500: #e61b72;
+  --color-primary-600: #c9155f;
+  --color-primary-700: #a5104c;
+  --color-primary-800: #830d3c;
+  --color-primary-900: #620a2d;
+  --color-primary-950: #40061d;
 
-  --color-secondary: #0ea5e9;
-  --color-accent:    #7c3aed;
+  --color-navy-50:  #eef2fb;
+  --color-navy-100: #d5dff4;
+  --color-navy-200: #adc0e9;
+  --color-navy-300: #7f9ddb;
+  --color-navy-400: #5179cc;
+  --color-navy-500: #2d59bc;
+  --color-navy-600: #1e3a6e;
+  --color-navy-700: #172d56;
+  --color-navy-800: #10203e;
+  --color-navy-900: #091427;
+  --color-navy-950: #050c18;
+
+  --color-secondary: #1e3a6e;
+  --color-accent:    #e61b72;
   --color-success:   #22c55e;
   --color-warning:   #f59e0b;
   --color-error:     #ef4444;
@@ -34,11 +46,12 @@
   --shadow-soft-md: 0 4px 20px rgba(0,0,0,0.08);
   --shadow-soft-lg: 0 8px 32px rgba(0,0,0,0.10);
   --shadow-soft-xl: 0 16px 48px rgba(0,0,0,0.12);
-  --shadow-glow-teal:    0 0 24px rgba(15,118,110,0.25);
-  --shadow-glow-teal-sm: 0 0 12px rgba(15,118,110,0.15);
+  --shadow-glow-pink:    0 0 24px rgba(230,27,114,0.30);
+  --shadow-glow-pink-sm: 0 0 12px rgba(230,27,114,0.18);
+  --shadow-glow-navy:    0 0 24px rgba(30,58,110,0.25);
   --shadow-inner-soft:   inset 0 2px 4px rgba(0,0,0,0.04);
 
-  /* Border radius extras — maps to rounded-4xl / rounded-5xl utilities */
+  /* Border radius extras */
   --radius-4xl: 2rem;
   --radius-5xl: 2.5rem;
 
@@ -50,8 +63,8 @@
 
   /* Background images */
   --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
-  --background-image-hero-pattern:    linear-gradient(135deg, #042f2e 0%, #0f766e 40%, #0d9488 70%, #134e4a 100%);
-  --background-image-teal-mesh:       radial-gradient(at 40% 20%, #0f766e 0px, transparent 50%), radial-gradient(at 80% 0%, #14b8a6 0px, transparent 50%), radial-gradient(at 0% 50%, #042f2e 0px, transparent 50%);
+  --background-image-hero-pattern:    linear-gradient(135deg, #40061d 0%, #a5104c 40%, #e61b72 70%, #1e3a6e 100%);
+  --background-image-brand-mesh:      radial-gradient(at 40% 20%, #a5104c 0px, transparent 50%), radial-gradient(at 80% 0%, #e61b72 0px, transparent 50%), radial-gradient(at 0% 50%, #1e3a6e 0px, transparent 50%);
 
   /* Animations */
   --animate-fade-in-up: fadeInUp 0.6s ease-out;
@@ -79,9 +92,9 @@
 }
 
 @keyframes pulse-ring {
-  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4); }
-  70%  { transform: scale(1);    box-shadow: 0 0 0 10px rgba(15, 118, 110, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(230, 27, 114, 0.4); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 10px rgba(230, 27, 114, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(230, 27, 114, 0); }
 }
 
 /* ────────────────────────────────────────────────
@@ -140,15 +153,15 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-teal-700 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary-500 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-primary-600 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 active:scale-95;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-teal-700 shadow-md ring-1 ring-teal-200 transition-all duration-200 hover:bg-teal-50 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-navy-600 shadow-md ring-1 ring-navy-200 transition-all duration-200 hover:bg-navy-50 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-navy-400 focus:ring-offset-2 active:scale-95;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-teal-600 px-6 py-3 text-sm font-semibold text-teal-600 transition-all duration-200 hover:bg-teal-600 hover:text-white hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-primary-500 px-6 py-3 text-sm font-semibold text-primary-600 transition-all duration-200 hover:bg-primary-500 hover:text-white hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 active:scale-95;
   }
 
   .card {
@@ -160,7 +173,7 @@
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder-slate-400 transition-all duration-200 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20;
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder-slate-400 transition-all duration-200 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-400/20;
   }
 
   .badge {
@@ -172,7 +185,7 @@
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-primary-500 to-primary-700 bg-clip-text text-transparent;
   }
 
   /* Shadow utility aliases so older class names still work */
@@ -180,8 +193,9 @@
   .shadow-soft-md { box-shadow: var(--shadow-soft-md); }
   .shadow-soft-lg { box-shadow: var(--shadow-soft-lg); }
   .shadow-soft-xl { box-shadow: var(--shadow-soft-xl); }
-  .shadow-glow-teal    { box-shadow: var(--shadow-glow-teal); }
-  .shadow-glow-teal-sm { box-shadow: var(--shadow-glow-teal-sm); }
+  .shadow-glow-pink    { box-shadow: var(--shadow-glow-pink); }
+  .shadow-glow-pink-sm { box-shadow: var(--shadow-glow-pink-sm); }
+  .shadow-glow-navy    { box-shadow: var(--shadow-glow-navy); }
   .shadow-inner-soft   { box-shadow: var(--shadow-inner-soft); }
 
   /* Glassmorphism helpers */
@@ -229,7 +243,7 @@
 ::-webkit-scrollbar        { width: 6px; }
 ::-webkit-scrollbar-track  { background: #f1f5f9; }
 ::-webkit-scrollbar-thumb  { background: #94a3b8; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #0f766e; }
+::-webkit-scrollbar-thumb:hover { background: #c9155f; }
 
 /* Selection */
-::selection { background: #ccfbf1; color: #0f766e; }
+::selection { background: #fbd5e8; color: #a5104c; }

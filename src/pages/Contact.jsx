@@ -18,7 +18,7 @@ const schema = z.object({
 })
 
 const contactInfo = [
-  { icon: FiPhone, label: 'Phone', value: '+91 9558165965', href: 'tel:+919558165965' },
+  { icon: FiPhone, label: 'Phone', value: '+91 6354628168', href: 'tel:+916354628168' },
   { icon: FiMail, label: 'Email', value: 'info@drashticareandcure.com', href: 'mailto:info@drashticareandcure.com' },
   { icon: FiMapPin, label: 'Address', value: 'Visnagar, Gujarat - 384315', href: null },
 ]

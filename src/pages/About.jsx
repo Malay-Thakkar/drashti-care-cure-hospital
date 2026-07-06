@@ -18,8 +18,8 @@ function About() {
       <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 py-20 text-white">
         <div className="section-container text-center">
           <motion.div initial="hidden" animate="show" variants={fadeUp}>
-            <span className="mb-4 inline-block rounded-full bg-orange-500/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-orange-400">About Us</span>
-            <h1 className="font-heading text-4xl font-bold sm:text-5xl">Best IVF & Fertility Hospital<br /><span className="text-orange-400">in Visnagar, Gujarat</span></h1>
+            <span className="mb-4 inline-block rounded-full bg-primary-500/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary-400">About Us</span>
+            <h1 className="font-heading text-4xl font-bold sm:text-5xl">Best IVF & Fertility Hospital<br /><span className="text-primary-400">in Visnagar, Gujarat</span></h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-300">
               Drashti Gynec & IVF Centre — a trusted destination for advanced infertility and women's healthcare services.
             </p>
@@ -34,7 +34,7 @@ function About() {
             <img src="/images/hospital-building.jpg" alt="Drashti IVF Centre" className="w-full rounded-3xl shadow-xl object-cover" />
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <span className="text-xs font-bold uppercase tracking-widest text-orange-500">🏥 Our Hospital</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-primary-500">🏥 Our Hospital</span>
             <h2 className="mt-2 font-heading text-3xl font-bold text-slate-900">Drashti Gynec & IVF Centre</h2>
             <p className="mt-5 text-slate-600 leading-8">
               Drashti Gynec & IVF Centre is one of the leading fertility hospitals in Visnagar, Gujarat, offering advanced infertility and women's healthcare services. Led by experienced IVF specialist Dr. Chintan Thakkar, the centre is known for its high success rates, ethical approach, and personalized care.
@@ -48,7 +48,7 @@ function About() {
             <div className="mt-6 space-y-3">
               {['Modern IVF Lab Technology', 'In-house Diagnostic Facilities', 'Advanced Operation Theatre', '80–85% IVF Success Rate'].map((item) => (
                 <div key={item} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3">
-                  <FiCheckCircle className="h-5 w-5 shrink-0 text-orange-500" />
+                  <FiCheckCircle className="h-5 w-5 shrink-0 text-primary-500" />
                   <p className="text-sm font-medium text-slate-700">{item}</p>
                 </div>
               ))}
@@ -61,9 +61,9 @@ function About() {
       <section className="section-padding bg-slate-50">
         <div className="section-container grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-orange-500">👨‍⚕️ Doctor Profile</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-primary-500">👨‍⚕️ Doctor Profile</span>
             <h2 className="mt-2 font-heading text-3xl font-bold text-slate-900">Dr. Chintan Thakkar</h2>
-            <p className="mt-1 text-sm font-semibold text-orange-600">IVF Specialist in Visnagar</p>
+            <p className="mt-1 text-sm font-semibold text-primary-600">IVF Specialist in Visnagar</p>
             <p className="mt-4 text-slate-600 leading-8">
               Dr. Chintan Thakkar is a highly experienced gynecologist and infertility specialist in Visnagar, Gujarat. He specializes in IVF (test tube baby treatment), IUI, ICSI, and advanced fertility procedures.
             </p>
@@ -74,8 +74,8 @@ function About() {
                 { num: '5000+', label: 'Laparoscopic Surgeries' },
                 { num: '4800+', label: 'Safe Deliveries' },
               ].map((s) => (
-                <div key={s.label} className="rounded-2xl border border-orange-100 bg-white p-4 text-center shadow-sm">
-                  <p className="text-2xl font-bold text-orange-500">{s.num}</p>
+                <div key={s.label} className="rounded-2xl border border-primary-100 bg-white p-4 text-center shadow-sm">
+                  <p className="text-2xl font-bold text-primary-500">{s.num}</p>
                   <p className="mt-1 text-xs font-semibold text-slate-600">{s.label}</p>
                 </div>
               ))}
@@ -94,8 +94,8 @@ function About() {
           <div className="grid gap-8 md:grid-cols-2">
             {/* Vision */}
             <motion.div whileInView={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 20 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
-              className="rounded-3xl border border-orange-100 bg-orange-50 p-8">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500 text-white">
+              className="rounded-3xl border border-primary-100 bg-primary-50 p-8">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-500 text-white">
                 <FiEye className="h-6 w-6" />
               </div>
               <h2 className="font-heading text-2xl font-bold text-slate-900">Our Vision</h2>
@@ -131,7 +131,7 @@ function About() {
 
           {/* Quality */}
           <motion.div whileInView={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 20 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-8 rounded-3xl bg-gradient-to-r from-orange-500 to-orange-600 p-8 text-white">
+            className="mt-8 rounded-3xl bg-gradient-to-r from-primary-500 to-primary-600 p-8 text-white">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 text-white">
               <FiShield className="h-6 w-6" />
             </div>

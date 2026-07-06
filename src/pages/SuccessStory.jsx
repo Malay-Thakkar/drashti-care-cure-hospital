@@ -1,11 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiChevronLeft, FiChevronRight, FiX, FiPlay } from 'react-icons/fi'
+import { FiX, FiPlay } from 'react-icons/fi'
 import MainLayout from '../layouts/MainLayout'
 import SEO from '../components/SEO'
 import { supabase } from '../lib/supabase'
 
-// Default YouTube success story videos
 const defaultVideos = [
   { id: 1, title: 'IVF Success Story - Happy Family', youtube_id: 'dQw4w9WgXcQ', description: 'A couple shares their emotional journey through IVF treatment at Drashti IVF Centre, Visnagar.' },
   { id: 2, title: 'Twins After IVF - Patient Experience', youtube_id: 'dQw4w9WgXcQ', description: 'Parents of twins share their heartfelt experience with Dr. Chintan Thakkar and the team.' },
@@ -26,7 +25,7 @@ function VideoCard({ video, onClick }) {
         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-lg group-hover:scale-110 transition-transform duration-300">
-            <FiPlay className="h-6 w-6 text-orange-600 ml-1" />
+            <FiPlay className="h-6 w-6 ml-1" style={{ color: '#e61b72' }} />
           </div>
         </div>
       </div>
@@ -41,22 +40,28 @@ function VideoCard({ video, onClick }) {
 function SuccessStory() {
   const [videos, setVideos] = useState(defaultVideos)
   const [activeVideo, setActiveVideo] = useState(null)
-  const scrollRef = useRef(null)
+  const [paused, setPaused] = useState(false)
+  const trackRef = useRef(null)
 
   useEffect(() => {
     supabase.from('success_stories').select('*').eq('is_published', true).order('created_at', { ascending: false })
       .then(({ data }) => { if (data && data.length > 0) setVideos(data) })
   }, [])
 
-  const scroll = (dir) => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 300, behavior: 'smooth' })
-  }
-
   const getYouTubeId = (url) => {
     if (!url) return null
     const match = url.match(/(?:v=|youtu\.be\/|embed\/)([^&?/]+)/)
     return match ? match[1] : url
   }
+
+  // Build normalized video list (resolve youtube_id from youtube_url if needed)
+  const normalizedVideos = videos.map(v => ({
+    ...v,
+    youtube_id: v.youtube_url ? getYouTubeId(v.youtube_url) : v.youtube_id,
+  }))
+
+  // Duplicate for seamless infinite scroll
+  const loopVideos = [...normalizedVideos, ...normalizedVideos, ...normalizedVideos]
 
   return (
     <MainLayout>
@@ -66,38 +71,56 @@ function SuccessStory() {
         path="/success-story"
       />
 
-      <section className="bg-gradient-to-br from-slate-950 to-slate-800 py-20 text-white text-center">
+      {/* Hero */}
+      <section className="py-20 text-white text-center" style={{ background: 'linear-gradient(135deg, #091427 0%, #172d56 50%, #1e3a6e 100%)' }}>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <span className="mb-3 inline-block rounded-full bg-orange-500/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-orange-400">Video Stories</span>
+          <span className="mb-3 inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest" style={{ background: 'rgba(230,27,114,0.2)', color: '#f27db8' }}>Video Stories</span>
           <h1 className="font-heading text-4xl font-bold sm:text-5xl">
-            Happy Families Sharing<br /><span className="text-orange-400">Their Experiences</span>
+            Happy Families Sharing<br /><span style={{ color: '#f27db8' }}>Their Experiences</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-slate-300">The leading IVF Centre in Visnagar, Gujarat — watch real families share their journeys.</p>
         </motion.div>
       </section>
 
-      <section className="section-padding" style={{ background: '#fff5f0' }}>
+      {/* Auto-scroll section */}
+      <section className="section-padding" style={{ background: '#fdf0f6' }}>
         <div className="section-container">
-          <div className="relative">
-            {/* Scroll buttons */}
-            <button onClick={() => scroll(-1)} className="absolute -left-5 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white border-2 border-orange-200 text-orange-600 shadow-md hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all">
-              <FiChevronLeft className="h-5 w-5" />
-            </button>
+          <div className="mb-6 text-center">
+            <h2 className="font-heading text-2xl font-bold" style={{ color: '#1e3a6e' }}>Watch Patient Stories</h2>
+            <p className="mt-1 text-sm text-slate-500">Hover to pause · Click to watch</p>
+          </div>
 
-            <div ref={scrollRef} className="flex gap-5 overflow-x-auto pb-4 scroll-smooth" style={{ scrollbarWidth: 'none' }}>
-              {videos.map((video) => (
-                <VideoCard key={video.id} video={{ ...video, youtube_id: video.youtube_url ? getYouTubeId(video.youtube_url) : video.youtube_id }} onClick={setActiveVideo} />
+          {/* Marquee wrapper */}
+          <div
+            className="overflow-hidden relative"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            {/* Gradient fade edges */}
+            <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, #fdf0f6, transparent)' }} />
+            <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, #fdf0f6, transparent)' }} />
+
+            <div
+              ref={trackRef}
+              className="flex gap-5 pb-4"
+              style={{
+                width: 'max-content',
+                animation: paused ? 'none' : `marqueeScroll ${normalizedVideos.length * 4}s linear infinite`,
+              }}
+            >
+              {loopVideos.map((video, i) => (
+                <VideoCard key={`${video.id}-${i}`} video={video} onClick={setActiveVideo} />
               ))}
             </div>
-
-            <button onClick={() => scroll(1)} className="absolute -right-5 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white border-2 border-orange-200 text-orange-600 shadow-md hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all">
-              <FiChevronRight className="h-5 w-5" />
-            </button>
           </div>
 
           <div className="mt-8 text-center">
             <a href="https://www.youtube.com/@drchintanthakkar" target="_blank" rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-orange-500 px-6 py-3 text-sm font-bold text-orange-600 hover:bg-orange-500 hover:text-white transition-all">
+              className="inline-flex items-center gap-2 rounded-xl border-2 px-6 py-3 text-sm font-bold transition-all hover:text-white"
+              style={{ borderColor: '#e61b72', color: '#e61b72' }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#e61b72'; e.currentTarget.style.color = '#fff' }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#e61b72' }}
+            >
               View More Videos →
             </a>
           </div>
@@ -109,7 +132,12 @@ function SuccessStory() {
         <div className="section-container text-center">
           <h2 className="font-heading text-2xl font-bold text-slate-900">Read Written Stories Too</h2>
           <p className="mt-2 text-slate-500">Our patients also share heartfelt written testimonials</p>
-          <a href="/testimonials" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3 text-sm font-bold text-white hover:bg-orange-600 transition-colors">
+          <a href="/testimonials"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white transition-colors"
+            style={{ background: '#e61b72' }}
+            onMouseEnter={e => { e.currentTarget.style.background = '#c9155f' }}
+            onMouseLeave={e => { e.currentTarget.style.background = '#e61b72' }}
+          >
             View All Testimonials
           </a>
         </div>
@@ -134,7 +162,7 @@ function SuccessStory() {
               </button>
               <div className="relative" style={{ paddingBottom: '56.25%' }}>
                 <iframe
-                  src={`https://www.youtube.com/embed/${activeVideo.youtube_url ? (activeVideo.youtube_url.match(/(?:v=|youtu\.be\/|embed\/)([^&?/]+)/)?.[1] || activeVideo.youtube_id) : activeVideo.youtube_id}?autoplay=1`}
+                  src={`https://www.youtube.com/embed/${activeVideo.youtube_id}?autoplay=1`}
                   title={activeVideo.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -149,6 +177,14 @@ function SuccessStory() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Marquee keyframe */}
+      <style>{`
+        @keyframes marqueeScroll {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(calc(-100% / 3)); }
+        }
+      `}</style>
     </MainLayout>
   )
 }

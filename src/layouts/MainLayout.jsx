@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   FiMenu, FiX, FiPhone, FiMail, FiMapPin, FiChevronDown,
-  FiArrowRight, FiClock, FiUser, FiCalendar,
+  FiArrowRight, FiClock, FiUser,
 } from 'react-icons/fi'
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaYoutube, FaHeart } from 'react-icons/fa'
 
@@ -118,12 +118,13 @@ function BookingPopup({ onClose }) {
           </div>
         ) : (
           <>
-            <div className="mb-6 text-center">
-              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50">
-                <FiCalendar className="h-7 w-7 text-orange-500" />
+            <div className="mb-5 text-center">
+              <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-2xl bg-pink-50 ring-2 ring-pink-100">
+                <img src="/images/logo.png" alt="Drashti Hospital Logo" className="h-16 w-16 object-contain" />
               </div>
-              <h2 className="font-heading text-2xl font-bold text-slate-900">Book Appointment</h2>
-              <p className="mt-1 text-sm text-slate-500">Fill in your details & we'll call you back</p>
+              <h2 className="font-heading text-xl font-bold text-navy-700" style={{color:'#1e3a6e'}}>Drashti Care &amp; Cure Hospital</h2>
+              <p className="text-xs font-semibold tracking-wide uppercase mt-0.5" style={{color:'#e61b72'}}>Where Hope&apos;s Live · Visnagar</p>
+              <p className="mt-2 text-sm text-slate-500">Fill in your details &amp; we&apos;ll call you back</p>
             </div>
 
             <form onSubmit={submit} className="space-y-3">
@@ -142,7 +143,7 @@ function BookingPopup({ onClose }) {
                     onChange={handle}
                     placeholder={f.placeholder}
                     required={f.required}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition-all"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none focus:ring-2 transition-all" style={{outline:'none',borderColor:'',boxShadow:'none'}}
                   />
                 </div>
               ))}
@@ -153,7 +154,7 @@ function BookingPopup({ onClose }) {
                   value={form.purpose}
                   onChange={handle}
                   required
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition-all"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition-all"
                 >
                   <option value="">Select purpose...</option>
                   {purposeOptions.map((p) => <option key={p} value={p}>{p}</option>)}
@@ -161,7 +162,8 @@ function BookingPopup({ onClose }) {
               </div>
               <button
                 type="submit"
-                className="mt-2 w-full rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 py-3 text-sm font-bold text-white shadow-lg shadow-orange-200 transition-all hover:from-orange-600 hover:to-orange-700 hover:shadow-orange-300"
+                className="mt-2 w-full rounded-xl py-3 text-sm font-bold text-white shadow-lg transition-all"
+                style={{background:'linear-gradient(135deg,#e61b72,#c9155f)',boxShadow:'0 4px 16px rgba(230,27,114,0.35)'}}
               >
                 Book Appointment via WhatsApp →
               </button>
@@ -208,7 +210,7 @@ function NavItem({ link }) {
     return (
       <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
         <button
-          className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${isActive ? 'text-orange-600' : 'text-slate-600 hover:text-orange-600 hover:bg-orange-50'}`}
+          className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${isActive ? 'text-pink-600' : 'text-slate-700 hover:text-pink-600 hover:bg-pink-50'}`}
           onClick={() => setOpen(!open)}
         >
           {link.name}
@@ -220,7 +222,7 @@ function NavItem({ link }) {
               key={child.path + child.name}
               to={child.path}
               className={({ isActive }) =>
-                `flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${isActive ? 'bg-orange-50 text-orange-600' : 'text-slate-600 hover:bg-orange-50 hover:text-orange-600'}`
+                `flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${isActive ? 'bg-pink-50 text-pink-600' : 'text-slate-600 hover:bg-pink-50 hover:text-pink-600'}`
               }
               onClick={() => setOpen(false)}
             >
@@ -237,7 +239,7 @@ function NavItem({ link }) {
     <NavLink
       to={link.path}
       className={({ isActive }) =>
-        `rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${isActive ? 'bg-orange-50 text-orange-600' : 'text-slate-600 hover:text-orange-600 hover:bg-orange-50'}`
+        `rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${isActive ? 'bg-pink-50 text-pink-600' : 'text-slate-700 hover:text-pink-600 hover:bg-pink-50'}`
       }
     >
       {link.name}
@@ -253,11 +255,12 @@ function MainLayout({ children }) {
   const [mobileExpanded, setMobileExpanded] = useState(null)
   const location = useLocation()
 
-  // Show popup on every page load after 1.5s delay
+  // Show popup only on home page after 1.5s delay
   useEffect(() => {
+    if (location.pathname !== '/') return
     const t = setTimeout(() => setShowPopup(true), 1500)
     return () => clearTimeout(t)
-  }, [])
+  }, [location.pathname])
 
   useEffect(() => { setMobileOpen(false); setMobileExpanded(null) }, [location])
 
@@ -280,25 +283,25 @@ function MainLayout({ children }) {
       </AnimatePresence>
 
       {/* Top bar */}
-      <div className="bg-gradient-to-r from-orange-600 to-orange-500 px-4 py-2 text-center text-xs font-medium text-white/90">
+      <div className="px-4 py-2 text-center text-xs font-medium text-white/90" style={{background:'linear-gradient(90deg,#1e3a6e,#2d59bc)'}}>
         <span className="mr-2">🏥</span>
-        Best IVF & Fertility Hospital in Visnagar, Gujarat &nbsp;·&nbsp;
-        <a href="tel:+919558165965" className="underline underline-offset-2 hover:text-white">Call: +91 9558165965</a>
+        Best IVF &amp; Fertility Hospital in Visnagar, Gujarat &nbsp;·&nbsp;
+        <a href="tel:+916354628168" className="underline underline-offset-2 hover:text-white">Call: +91 6354628168</a>
         &nbsp;·&nbsp;
         <button onClick={() => setShowPopup(true)} className="underline underline-offset-2 hover:text-white">Book Free Consultation</button>
       </div>
 
       {/* Header */}
-      <header className={`sticky top-0 z-40 transition-all duration-300 ${scrolled ? 'border-b border-slate-200/80 bg-white/95 shadow-md backdrop-blur-lg' : 'border-b border-transparent bg-white/95 backdrop-blur-lg'}`}>
+      <header className={`sticky top-0 z-40 transition-all duration-500 ${scrolled ? 'border-b border-slate-100/60 shadow-lg backdrop-blur-xl' : 'border-b border-transparent backdrop-blur-md'}`} style={{background: scrolled ? 'rgba(255,255,255,0.96)' : 'transparent'}}>
         <div className="section-container flex items-center justify-between gap-4 py-3 lg:py-3">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group" aria-label="Drashti IVF Centre - Home">
-            <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-orange-600 shadow-lg transition-transform duration-200 group-hover:scale-105">
-              <img src="/images/logo.png" alt="" className="h-8 w-8 object-contain" aria-hidden="true" />
+          <Link to="/" className="flex items-center gap-3 group" aria-label="Drashti Hospital - Home">
+            <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-md ring-1 ring-pink-100 transition-transform duration-200 group-hover:scale-105">
+              <img src="/images/logo.png" alt="Drashti Hospital Logo" className="h-12 w-12 object-contain" />
             </div>
             <div>
-              <p className="font-heading text-[0.9rem] font-bold leading-tight text-slate-900">Drashti Gynec & IVF</p>
-              <p className="text-[0.68rem] font-medium tracking-wide text-orange-600 uppercase">Centre · Visnagar</p>
+              <p className="font-heading text-[0.95rem] font-bold leading-tight" style={{color: scrolled ? '#1e3a6e' : '#1e3a6e'}}>Drashti Care &amp; Cure Hospital</p>
+              <p className="text-[0.68rem] font-semibold tracking-wider uppercase" style={{color:'#e61b72'}}>Where Hope&apos;s Live · Visnagar</p>
             </div>
           </Link>
 
@@ -310,15 +313,17 @@ function MainLayout({ children }) {
           {/* CTA */}
           <div className="hidden items-center gap-2 lg:flex">
             <a
-              href="tel:+919558165965"
-              className="flex items-center gap-2 rounded-xl border border-orange-100 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-700 transition-all hover:bg-orange-100"
+              href="tel:+916354628168"
+              className="flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all"
+              style={{borderColor:'#adc0e9',background:'rgba(30,58,110,0.07)',color:'#1e3a6e'}}
             >
               <FiPhone className="h-4 w-4" />
               <span className="hidden xl:inline">Call Now</span>
             </a>
             <button
               onClick={() => setShowPopup(true)}
-              className="rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-orange-200 transition-all hover:from-orange-600 hover:to-orange-700"
+              className="rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all"
+              style={{background:'linear-gradient(135deg,#e61b72,#c9155f)',boxShadow:'0 4px 14px rgba(230,27,114,0.35)'}}
             >
               Book Appointment
             </button>
@@ -351,7 +356,7 @@ function MainLayout({ children }) {
                     link.children ? (
                       <div key={link.name}>
                         <button
-                          className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-600"
+                          className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-700 hover:bg-pink-50 hover:text-pink-600`}
                           onClick={() => setMobileExpanded(mobileExpanded === link.name ? null : link.name)}
                         >
                           {link.name}
@@ -370,7 +375,7 @@ function MainLayout({ children }) {
                                   key={child.path + child.name}
                                   to={child.path}
                                   className={({ isActive }) =>
-                                    `flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium ${isActive ? 'bg-orange-50 text-orange-600' : 'text-slate-600 hover:bg-orange-50'}`
+                                    `flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium ${isActive ? 'bg-pink-50 text-pink-600' : 'text-slate-600 hover:bg-pink-50'}`
                                   }
                                 >
                                   <FiArrowRight className="h-3.5 w-3.5 opacity-50" />
@@ -386,7 +391,7 @@ function MainLayout({ children }) {
                         key={link.path}
                         to={link.path}
                         className={({ isActive }) =>
-                          `rounded-xl px-4 py-3 text-sm font-medium ${isActive ? 'bg-orange-50 text-orange-600' : 'text-slate-700 hover:bg-slate-50'}`
+                          `rounded-xl px-4 py-3 text-sm font-medium ${isActive ? 'bg-pink-50 text-pink-600' : 'text-slate-700 hover:bg-slate-50'}`
                         }
                       >
                         {link.name}
@@ -395,10 +400,10 @@ function MainLayout({ children }) {
                   )}
                 </nav>
                 <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4">
-                  <a href="tel:+919558165965" className="flex items-center justify-center gap-2 rounded-xl border border-orange-200 bg-orange-50 py-3 text-sm font-semibold text-orange-700">
-                    <FiPhone className="h-4 w-4" /> Call: +91 9558165965
+                  <a href="tel:+916354628168" className="flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold" style={{border:'1px solid #adc0e9',background:'rgba(30,58,110,0.07)',color:'#1e3a6e'}}>
+                    <FiPhone className="h-4 w-4" /> Call: +91 6354628168
                   </a>
-                  <button onClick={() => { setShowPopup(true); setMobileOpen(false) }} className="rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 py-3 text-center text-sm font-bold text-white">
+                  <button onClick={() => { setShowPopup(true); setMobileOpen(false) }} className="rounded-xl py-3 text-center text-sm font-bold text-white" style={{background:'linear-gradient(135deg,#e61b72,#c9155f)'}}>
                     Book Appointment
                   </button>
                 </div>
@@ -413,17 +418,17 @@ function MainLayout({ children }) {
 
       {/* Footer */}
       <footer className="bg-slate-950 text-slate-300">
-        <div className="border-b border-white/5 bg-gradient-to-r from-orange-600 to-orange-500">
+        <div className="border-b border-white/5" style={{background:'linear-gradient(90deg,#e61b72,#c9155f)'}}>
           <div className="section-container flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
             <div className="flex items-center gap-3">
-              <FiClock className="h-5 w-5 text-orange-200 shrink-0" />
-              <p className="text-sm font-medium text-white">Available 24/7 — Emergency care, consultations & appointments</p>
+              <FiClock className="h-5 w-5 text-pink-100 shrink-0" />
+              <p className="text-sm font-medium text-white">Available 24/7 — Emergency care, consultations &amp; appointments</p>
             </div>
             <div className="flex items-center gap-3">
-              <a href="tel:+919558165965" className="flex items-center gap-2 rounded-xl bg-white/15 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur transition-all hover:bg-white/25">
-                <FiPhone className="h-4 w-4" /> +91 9558165965
+              <a href="tel:+916354628168" className="flex items-center gap-2 rounded-xl bg-white/15 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur transition-all hover:bg-white/25">
+                <FiPhone className="h-4 w-4" /> +91 6354628168
               </a>
-              <a href="https://wa.me/919558165965" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-orange-700 transition-all hover:bg-orange-50">
+              <a href="https://wa.me/919558165965" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold transition-all hover:bg-pink-50" style={{color:'#c9155f'}}>
                 <FaWhatsapp className="h-4 w-4" /> WhatsApp
               </a>
             </div>
@@ -433,7 +438,7 @@ function MainLayout({ children }) {
         <div className="section-container grid gap-10 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link to="/" className="mb-6 flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-600/20 ring-1 ring-orange-500/30">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-pink-500/30">
                 <img src="/images/logo.png" alt="Logo" className="h-7 w-7 object-contain" />
               </div>
               <div>
@@ -459,7 +464,7 @@ function MainLayout({ children }) {
             <ul className="mt-4 space-y-2.5">
               {footerServices.map((s) => (
                 <li key={s.name}>
-                  <Link to={s.path} className="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-orange-400">
+                  <Link to={s.path} className="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-pink-400">
                     <FiArrowRight className="h-3.5 w-3.5 shrink-0" /> {s.name}
                   </Link>
                 </li>
@@ -480,7 +485,7 @@ function MainLayout({ children }) {
                 { name: 'Testimonials', path: '/testimonials' },
               ].map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="text-sm text-slate-400 transition-colors hover:text-orange-400">{link.name}</Link>
+                  <Link to={link.path} className="text-sm text-slate-400 transition-colors hover:text-pink-400">{link.name}</Link>
                 </li>
               ))}
             </ul>
@@ -490,16 +495,16 @@ function MainLayout({ children }) {
             <h3 className="font-heading text-sm font-semibold uppercase tracking-widest text-slate-200">Contact</h3>
             <ul className="mt-4 space-y-4">
               <li className="flex items-start gap-3">
-                <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
-                <span className="text-sm leading-6 text-slate-400">Drashti Gynec & IVF Centre,<br />Visnagar, Gujarat - 384315</span>
+                <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-pink-400" />
+                <span className="text-sm leading-6 text-slate-400">Drashti Care &amp; Cure Hospital,<br />Visnagar, Gujarat - 384315</span>
               </li>
               <li className="flex items-center gap-3">
-                <FiPhone className="h-4 w-4 shrink-0 text-orange-500" />
-                <a href="tel:+919558165965" className="text-sm text-slate-400 transition-colors hover:text-orange-400">+91 9558165965</a>
+                <FiPhone className="h-4 w-4 shrink-0 text-pink-400" />
+                <a href="tel:+916354628168" className="text-sm text-slate-400 transition-colors hover:text-pink-400">+91 6354628168</a>
               </li>
               <li className="flex items-center gap-3">
-                <FiMail className="h-4 w-4 shrink-0 text-orange-500" />
-                <a href="mailto:drashtihospital2020@gmail.com" className="break-all text-sm text-slate-400 transition-colors hover:text-orange-400">
+                <FiMail className="h-4 w-4 shrink-0 text-pink-400" />
+                <a href="mailto:drashtihospital2020@gmail.com" className="break-all text-sm text-slate-400 transition-colors hover:text-pink-400">
                   drashtihospital2020@gmail.com
                 </a>
               </li>

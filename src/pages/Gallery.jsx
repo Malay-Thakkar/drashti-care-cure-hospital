@@ -31,8 +31,8 @@ function Gallery() {
 
       <section className="bg-gradient-to-br from-slate-950 to-slate-800 py-20 text-white text-center">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <span className="mb-3 inline-block rounded-full bg-orange-500/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-orange-400">Our Gallery</span>
-          <h1 className="font-heading text-4xl font-bold sm:text-5xl">A Glimpse Inside<br /><span className="text-orange-400">Drashti IVF Centre</span></h1>
+          <span className="mb-3 inline-block rounded-full bg-primary-500/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary-400">Our Gallery</span>
+          <h1 className="font-heading text-4xl font-bold sm:text-5xl">A Glimpse Inside<br /><span className="text-primary-400">Drashti IVF Centre</span></h1>
           <p className="mx-auto mt-4 max-w-xl text-slate-300">Our world-class infrastructure, state-of-the-art IVF lab, and compassionate team.</p>
         </motion.div>
       </section>
@@ -45,7 +45,7 @@ function Gallery() {
                 key={img.src}
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.05 }}
                 onClick={() => setLightbox(i)}
-                className="group cursor-pointer overflow-hidden rounded-2xl border-2 border-transparent shadow-md hover:border-orange-400 hover:shadow-orange-100 hover:shadow-lg transition-all"
+                className="group cursor-pointer overflow-hidden rounded-2xl border-2 border-transparent shadow-md hover:border-primary-400 hover:shadow-orange-100 hover:shadow-lg transition-all"
               >
                 <img src={img.src} alt={img.alt} className="w-full object-cover h-48 group-hover:scale-105 transition-transform duration-500" />
               </motion.div>

@@ -10,7 +10,7 @@ function Infrastructure() {
       <SEO title="Infrastructure | Drashti IVF Centre Visnagar" description="State-of-the-art IVF lab and hospital infrastructure at Drashti Gynec & IVF Centre, Visnagar, Gujarat." path="/infrastructure" />
       <section className="bg-gradient-to-br from-slate-950 to-slate-800 py-20 text-white text-center">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <span className="mb-3 inline-block rounded-full bg-orange-500/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-orange-400">Our Facility</span>
+          <span className="mb-3 inline-block rounded-full bg-primary-500/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary-400">Our Facility</span>
           <h1 className="font-heading text-4xl font-bold sm:text-5xl">World-Class Infrastructure</h1>
           <p className="mx-auto mt-4 max-w-xl text-slate-300">State-of-the-art IVF lab, advanced OT, and modern diagnostic facilities — all under one roof in Visnagar.</p>
         </motion.div>

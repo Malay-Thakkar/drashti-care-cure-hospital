@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiArrowRight, FiX, FiPhone, FiChevronLeft, FiChevronRight, FiPlay } from 'react-icons/fi'
 import { FaWhatsapp, FaMicroscope, FaBaby, FaAward } from 'react-icons/fa'
@@ -100,7 +100,7 @@ function TreatmentPopup({ card, onClose }) {
         <div className="mb-4 text-4xl">{card.icon}</div>
         <h3 className="mb-3 text-xl font-bold text-slate-900">{card.title}</h3>
         <p className="text-sm leading-7 text-slate-600">{card.text}</p>
-        <a href={card.link} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-5 py-3 text-sm font-bold text-white shadow-md hover:from-orange-600 hover:to-orange-700">
+        <a href={card.link} className="mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-md" style={{background:'linear-gradient(135deg,#e61b72,#c9155f)'}}>
           Learn More <FiArrowRight />
         </a>
       </motion.div>
@@ -123,14 +123,14 @@ function FlipCard({ item }) {
         style={{ transformStyle: 'preserve-3d', transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
       >
         {/* Front */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 border-orange-100 bg-white p-4 text-center shadow-md"
-          style={{ backfaceVisibility: 'hidden' }}>
+        <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 bg-white p-4 text-center shadow-md"
+          style={{ backfaceVisibility: 'hidden', borderColor:'#fbd5e8' }}>
           <div className="mb-3 text-4xl">{item.icon}</div>
           <h4 className="text-sm font-bold text-slate-800">{item.title}</h4>
         </div>
         {/* Back */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-orange-600 p-4 text-center shadow-md"
-          style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
+        <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl p-4 text-center shadow-md"
+          style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)', background:'linear-gradient(135deg,#e61b72,#1e3a6e)' }}>
           <p className="text-xs leading-5 text-white font-medium">{item.text}</p>
         </div>
       </div>
@@ -153,7 +153,7 @@ function VideoCard({ video, onClick }) {
         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors" />
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-lg group-hover:scale-110 transition-transform duration-300">
-            <FiPlay className="h-6 w-6 text-orange-600 ml-1" />
+            <FiPlay className="h-6 w-6 ml-1" style={{color:'#e61b72'}} />
           </div>
         </div>
       </div>
@@ -170,16 +170,12 @@ function Home() {
   const [awardIdx, setAwardIdx] = useState(0)
   const [videos, setVideos] = useState(defaultVideos)
   const [activeVideo, setActiveVideo] = useState(null)
-  const scrollRef = useRef(null)
+  const [videoPaused, setVideoPaused] = useState(false)
 
   useEffect(() => {
     supabase.from('success_stories').select('*').eq('is_published', true).order('created_at', { ascending: false })
       .then(({ data }) => { if (data && data.length > 0) setVideos(data) })
   }, [])
-
-  const scrollVideos = (dir) => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 310, behavior: 'smooth' })
-  }
 
   return (
     <MainLayout>
@@ -192,25 +188,25 @@ function Home() {
       {/* ── Hero ── */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800">
         <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
-          <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-orange-500/10 blur-3xl" />
-          <div className="absolute top-1/2 -left-24 h-72 w-72 rounded-full bg-orange-400/8 blur-3xl" />
+          <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full blur-3xl" style={{background:'rgba(230,27,114,0.12)'}} />
+          <div className="absolute top-1/2 -left-24 h-72 w-72 rounded-full blur-3xl" style={{background:'rgba(30,58,110,0.15)'}} />
         </div>
         <div className="section-container relative grid items-center gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white/90 backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-orange-400 animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full animate-pulse" style={{background:'#e61b72'}} />
               Best IVF Centre · Visnagar, Gujarat
             </span>
             <h1 className="font-heading text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
               Your Dream of<br />
-              <span className="bg-gradient-to-r from-orange-400 to-orange-300 bg-clip-text text-transparent">Parenthood</span><br />
+              <span style={{background:'linear-gradient(90deg,#f27db8,#ec4f9e)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>Parenthood</span><br />
               Starts Here
             </h1>
             <p className="mt-6 text-lg leading-8 text-slate-300">
               Led by Dr. Chintan Thakkar — 7500+ IVF cycles, 80–85% success rate. Personalized fertility care with compassion and advanced technology.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a href="tel:+919558165965" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-orange-900/40 hover:from-orange-600 hover:to-orange-700 transition-all">
+              <a href="tel:+916354628168" className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-base font-bold text-white shadow-lg transition-all" style={{background:'linear-gradient(135deg,#e61b72,#c9155f)',boxShadow:'0 4px 20px rgba(230,27,114,0.4)'}}>
                 <FiPhone /> Call Now
               </a>
               <a href="https://wa.me/919558165965" target="_blank" rel="noreferrer"
@@ -230,10 +226,10 @@ function Home() {
             </div>
             <div className="absolute -bottom-5 left-4 rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-xl">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-white text-lg">🏥</div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl text-white text-lg" style={{background:'#e61b72'}}>🏥</div>
                 <div>
                   <p className="text-sm font-bold text-slate-900">Drashti IVF Centre</p>
-                  <p className="text-xs text-slate-500">Visnagar · Est. 2013</p>
+                  <p className="text-xs text-slate-500">Visnagar · Est. 2019</p>
                 </div>
               </div>
             </div>
@@ -258,7 +254,7 @@ function Home() {
       <section className="section-padding bg-white">
         <div className="section-container">
           <div className="mb-10 text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-orange-500">Our Specializations</span>
+            <span className="text-xs font-bold uppercase tracking-widest" style={{color:'#e61b72'}}>Our Specializations</span>
             <h2 className="mt-2 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">What We Treat</h2>
             <p className="mt-3 text-slate-500">Click "Read more" to learn about each treatment area</p>
           </div>
@@ -267,13 +263,17 @@ function Home() {
               <motion.div
                 key={card.title}
                 whileHover={{ y: -4 }}
-                className="flex w-44 flex-col items-center rounded-2xl border-2 border-orange-200 bg-white p-5 shadow-md transition-all hover:border-orange-500 hover:shadow-orange-100 hover:shadow-lg cursor-pointer"
+                className="flex w-44 flex-col items-center rounded-2xl border-2 bg-white p-5 shadow-md transition-all hover:shadow-lg cursor-pointer"
+              style={{borderColor:'#fbd5e8'}}
+              onMouseEnter={e=>e.currentTarget.style.borderColor='#e61b72'}
+              onMouseLeave={e=>e.currentTarget.style.borderColor='#fbd5e8'}
               >
                 <div className="mb-3 text-4xl">{card.icon}</div>
                 <h3 className="mb-3 text-center text-sm font-bold text-slate-800">{card.title}</h3>
                 <button
                   onClick={() => setActiveTreatment(card)}
-                  className="flex items-center gap-1 rounded-lg bg-orange-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-orange-600 transition-colors"
+                  className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold text-white transition-colors"
+                  style={{background:'#e61b72'}}
                 >
                   Read more <FiArrowRight />
                 </button>
@@ -288,7 +288,7 @@ function Home() {
       <section className="section-padding bg-slate-50">
         <div className="section-container">
           <div className="mb-10 text-center">
-            <h2 className="font-heading text-3xl font-bold text-orange-500 sm:text-4xl">Reasons for Our Superior Results</h2>
+            <h2 className="font-heading text-3xl font-bold sm:text-4xl" style={{color:'#1e3a6e'}}>Reasons for Our Superior Results</h2>
             <p className="mt-2 font-semibold text-slate-700">High IVF Success Rate</p>
             <p className="mt-1 text-sm text-slate-500">Hover over each card to know more</p>
           </div>
@@ -318,7 +318,7 @@ function Home() {
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-md transition-all hover:shadow-lg hover:-translate-y-1 text-center"
               >
-                <div className="mx-auto mb-4 h-32 w-32 overflow-hidden rounded-2xl border-2 border-orange-100 bg-slate-100">
+                <div className="mx-auto mb-4 h-32 w-32 overflow-hidden rounded-2xl border-2 bg-slate-100" style={{borderColor:'#fbd5e8'}}>
                   <img src={doc.img} alt={doc.name} className="h-full w-full object-cover" />
                 </div>
                 <h3 className="font-bold text-slate-900">{doc.name}</h3>
@@ -348,17 +348,18 @@ function Home() {
               <div className="mt-4 flex justify-center gap-3">
                 {awards.map((_, i) => (
                   <button key={i} onClick={() => setAwardIdx(i)}
-                    className={`h-2.5 w-8 rounded-full transition-all ${i === awardIdx ? 'bg-orange-500' : 'bg-slate-200'}`} />
+                    className="h-2.5 w-8 rounded-full transition-all"
+                    style={{background: i === awardIdx ? '#e61b72' : '#e2e8f0'}} />
                 ))}
               </div>
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-orange-500">Recognition</span>
+              <span className="text-xs font-bold uppercase tracking-widest" style={{color:'#e61b72'}}>Recognition</span>
               <h2 className="mt-2 font-heading text-3xl font-bold text-slate-900">Awards</h2>
               <p className="mt-4 text-slate-600 leading-7">
                 Dr. Chintan Thakkar, a prominent figure at Drashti IVF Centre, has been recognized for his exceptional contributions. He has garnered numerous awards, solidifying his reputation as a leading medical professional in the field of fertility treatment.
               </p>
-              <div className="mt-6 rounded-2xl border border-orange-100 bg-orange-50 p-5">
+              <div className="mt-6 rounded-2xl border p-5" style={{borderColor:'#fbd5e8',background:'#fdf0f6'}}>
                 <h3 className="font-bold text-slate-900">{awards[awardIdx].title}</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-6">{awards[awardIdx].desc}</p>
               </div>
@@ -367,31 +368,39 @@ function Home() {
         </div>
       </section>
 
-      {/* ── Success Stories – YouTube Scroller ── */}
-      <section className="section-padding" style={{ background: '#fff5f0' }}>
+      {/* ── Success Stories – Auto Scroll Marquee ── */}
+      <section className="section-padding" style={{ background: '#fdf0f6' }}>
         <div className="section-container">
-          <div className="mb-10 text-center">
-            <h2 className="font-heading text-3xl font-bold text-orange-500 sm:text-4xl">Happy Families Sharing Their Experiences</h2>
-            <p className="mt-2 font-semibold text-slate-700">The leading IVF Centre in Visnagar, Gujarat</p>
+          <div className="mb-8 text-center">
+            <h2 className="font-heading text-3xl font-bold sm:text-4xl" style={{color:'#1e3a6e'}}>Happy Families Sharing Their Experiences</h2>
+            <p className="mt-2 text-slate-600">The leading IVF Centre in Visnagar, Gujarat · <span className="text-sm text-slate-400">Hover to pause</span></p>
           </div>
 
-          {/* Scroller */}
-          <div className="relative">
-            <button onClick={() => scrollVideos(-1)}
-              className="absolute -left-5 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white border-2 border-orange-200 text-orange-600 shadow-md hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all">
-              <FiChevronLeft className="h-5 w-5" />
-            </button>
-            <div ref={scrollRef} className="flex gap-5 overflow-x-auto pb-4" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-              {videos.map((v) => <VideoCard key={v.id} video={v} onClick={setActiveVideo} />)}
+          {/* Marquee */}
+          <div
+            className="overflow-hidden relative"
+            onMouseEnter={() => setVideoPaused(true)}
+            onMouseLeave={() => setVideoPaused(false)}
+          >
+            <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{background:'linear-gradient(to right,#fdf0f6,transparent)'}} />
+            <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{background:'linear-gradient(to left,#fdf0f6,transparent)'}} />
+            <div
+              className="flex gap-5 pb-4"
+              style={{
+                width:'max-content',
+                animation: videoPaused ? 'none' : `marqueeScroll ${videos.length * 4}s linear infinite`,
+              }}
+            >
+              {[...videos,...videos,...videos].map((v,i) => <VideoCard key={`${v.id}-${i}`} video={v} onClick={setActiveVideo} />)}
             </div>
-            <button onClick={() => scrollVideos(1)}
-              className="absolute -right-5 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white border-2 border-orange-200 text-orange-600 shadow-md hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all">
-              <FiChevronRight className="h-5 w-5" />
-            </button>
           </div>
 
           <div className="mt-8 text-center">
-            <a href="/success-story" className="inline-flex items-center gap-2 rounded-xl border-2 border-orange-500 px-6 py-3 text-sm font-bold text-orange-600 hover:bg-orange-500 hover:text-white transition-all">
+            <a href="/success-story" className="inline-flex items-center gap-2 rounded-xl border-2 px-6 py-3 text-sm font-bold transition-all"
+              style={{borderColor:'#e61b72',color:'#e61b72'}}
+              onMouseEnter={e=>{e.currentTarget.style.background='#e61b72';e.currentTarget.style.color='#fff'}}
+              onMouseLeave={e=>{e.currentTarget.style.background='transparent';e.currentTarget.style.color='#e61b72'}}
+            >
               View More Videos <FiArrowRight />
             </a>
           </div>
@@ -431,13 +440,14 @@ function Home() {
       </AnimatePresence>
 
       {/* ── CTA ── */}
-      <section className="section-padding bg-gradient-to-r from-orange-600 to-orange-500">
+      <section className="section-padding" style={{background:'linear-gradient(135deg,#1e3a6e 0%,#2d59bc 50%,#e61b72 100%)'}}>
         <div className="section-container text-center">
           <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">Ready to Start Your Journey?</h2>
-          <p className="mt-4 text-orange-100">Schedule your consultation today. We're here to help every step of the way.</p>
+          <p className="mt-4 text-white/80">Schedule your consultation today. We're here to help every step of the way.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a href="tel:+919558165965"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-base font-bold text-orange-600 shadow-lg hover:bg-orange-50 transition-all">
+            <a href="tel:+916354628168"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-base font-bold shadow-lg transition-all hover:bg-pink-50"
+              style={{color:'#e61b72'}}>
               <FiPhone /> Call Now
             </a>
             <a href="https://wa.me/919558165965" target="_blank" rel="noreferrer"
@@ -447,6 +457,12 @@ function Home() {
           </div>
         </div>
       </section>
+      <style>{`
+        @keyframes marqueeScroll {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(calc(-100% / 3)); }
+        }
+      `}</style>
     </MainLayout>
   )
 }
